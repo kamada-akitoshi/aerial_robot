@@ -66,10 +66,13 @@
   </node>
 
   ###########  Pruning Servo by Kamada ###########
-  <node pkg="aerial_robot_base" 
-        type="prune_servo_listener.py" 
-        name="dynamixel_controller" 
-        output="screen">
+  <arg name="scissor_mode5" default="false"/>
+  <arg name="scissor_current_mA" default="1000"/>
+  <node pkg="aerial_robot_base" type="prune_servo_listener.py" name="dynamixel_controller" output="screen" unless="$(arg scissor_mode5)"/>
+  <node pkg="aerial_robot_base" type="scissor_servo_node.py" name="dynamixel_controller" output="screen" if="$(arg scissor_mode5)">
+    <param name="mode" value="current"/>
+    <param name="goal_current_mA" value="$(arg scissor_current_mA)"/>
+    <param name="max_close_deg" value="190"/>
   </node>
 
   ###########  Robot Model  ###########
