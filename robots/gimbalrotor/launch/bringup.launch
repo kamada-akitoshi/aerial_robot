@@ -65,6 +65,10 @@
     <param name="main_rate" value="40"/>
   </node>
 
+  ###########  Link guard by Kamada (11/28) ###########
+  <arg name="link_guard" default="true"/>
+  <node pkg="aerial_robot_base" type="link_guard_node.py" name="link_guard" output="screen" if="$(arg link_guard)"/>
+
   ###########  Pruning Servo by Kamada ###########
   <arg name="scissor_mode5" default="false"/>
   <arg name="scissor_current_mA" default="1000"/>
