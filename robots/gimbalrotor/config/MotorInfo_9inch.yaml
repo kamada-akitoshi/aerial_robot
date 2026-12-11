@@ -2,7 +2,7 @@ motor_info:
         min_pwm: 0.5 # 1000 [ms]
         max_pwm: 0.85 # 1700 [ms]
         min_thrust: 2.0 #  [N]
-        force_landing_thrust: 6.0 #[N]
+        force_landing_thrust: 3.0 #[N]  # 11/21 kamada: 古い spinal は base_thrust 8 成分（x,z x 4）の平均と比べる．ホバリングの平均は約 4 N なので 6.0 では force landing で推力を下げず PC の指令も捨てた．元の 6.0（4 本で 24 N）に合わせて 3.0
         m_f_rate: -0.0157
         pwm_conversion_mode: 0 # SQRT Mode
         vel_ref_num: 4
